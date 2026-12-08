@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DS Visualizer 3D — Interactive Data Structures &amp; Algorithms</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header for tablet/mobile drawer toggles & branding -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <button id="toggle-sidebar-btn" class="icon-btn mobile-only" aria-label="Toggle topics menu" title="Topics">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="brand" id="brand-home-btn" role="button" tabindex="0">
+          <span class="brand-cube"></span>
+          <span class="brand-title">DS Visualizer <span class="accent-3d">3D</span></span>
+        </div>
+      </div>
+      <div class="top-bar-center">
+        <span id="active-topic-badge" class="topic-badge">Home</span>
+        <span id="anim-status-pill" class="status-pill idle">Ready</span>
+      </div>
+      <div class="top-bar-right">
+        <button id="reset-camera-btn" class="ghost-btn" title="Reset Camera View">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          <span class="hide-sm">Reset View</span>
+        </button>
+        <button id="toggle-info-btn" class="icon-btn tablet-only" aria-label="Toggle info panel" title="Info &amp; Steps">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main 3-Column Workspace -->
+    <div class="workspace-grid">
+      <aside id="left-sidebar" class="sidebar"></aside>
+
+      <main class="canvas-stage" id="canvas-stage">
+        <div id="webgl-container" class="webgl-container"></div>
+        <!-- Topic-specific floating HUD (e.g., Hanoi move counter, Sparse Matrix triplets, Traversal output) -->
+        <div id="topic-hud" class="topic-hud hidden"></div>
+        <!-- Home Page Overlay Cards -->
+        <div id="home-overlay" class="home-overlay hidden"></div>
+        <!-- Legend -->
+        <div id="color-legend" class="color-legend">
+          <span class="legend-item"><i class="dot idle"></i>Default</span>
+          <span class="legend-item"><i class="dot current"></i>Current</span>
+          <span class="legend-item"><i class="dot visited"></i>Visited / Done</span>
+          <span class="legend-item"><i class="dot error"></i>Error / Unbalanced</span>
+        </div>
+        <!-- Hint -->
+        <div class="canvas-hint">Drag to orbit · Scroll to zoom · Right-drag to pan</div>
+      </main>
+
+      <aside id="right-info-panel" class="info-panel"></aside>
+    </div>
+
+    <!-- Bottom Control Bar -->
+    <footer id="bottom-control-bar" class="control-bar"></footer>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
